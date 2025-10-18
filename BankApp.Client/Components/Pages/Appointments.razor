@@ -1,0 +1,90 @@
+﻿@page "/appointments"
+@using BankClient.Services
+@using Shared.DTOs
+@using MudBlazor
+@inject AppointmentService AppointmentService
+
+<MudPaper Class="pa-4">
+
+    <MudText Typo="Typo.h5" GutterBottom="true">Appointments</MudText>
+
+    <MudForm @ref="form" OnValidSubmit="AddAppointment">
+        <MudTextField Label="Customer Id" @bind-Value="newAppointment.CustomerId" Required="true" />
+        <MudTextField Label="Employee Id" @bind-Value="newAppointment.EmployeeId" />
+        
+        <MudSelect T="ServiceType" Label="Service" @bind-Value="newAppointment.Service">
+            @foreach (var s in Enum.GetValues<ServiceType>())
+            {
+                <MudSelectItem T="ServiceType" Value="@s">@s</MudSelectItem>
+            }
+        </MudSelect>
+
+        <MudDatePicker Label="Start Time" @bind-Date="newAppointment.StartTime" Required="true" />
+        <MudDatePicker Label="End Time" @bind-Date="newAppointment.EndTime" Required="true" />
+
+        <MudButton Type="Submit" Color="Color.Primary" Variant="Variant.Filled" Class="mt-2">Add Appointment</MudButton>
+    </MudForm>
+
+    <MudTable Items="appointments" Hover="true" Class="mt-4">
+        <HeaderContent>
+            <MudTh>Customer</MudTh>
+            <MudTh>Employee</MudTh>
+            <MudTh>Service</MudTh>
+            <MudTh>Start</MudTh>
+            <MudTh>End</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Customer">@context.CustomerId</MudTd>
+            <MudTd DataLabel="Employee">@context.EmployeeId</MudTd>
+            <MudTd DataLabel="Service">@context.Service</MudTd>
+            <MudTd DataLabel="Start">@context.StartTime?.ToString("g")</MudTd>
+            <MudTd DataLabel="End">@context.EndTime?.ToString("g")</MudTd>
+            <MudTd>
+                <MudButton Color="Color.Error" Size="Size.Small" Variant="Variant.Filled"
+                           OnClick="async () => await DeleteAppointment(context.CustomerId, context.StartTime.Value)">
+                    Delete
+                </MudButton>
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+
+</MudPaper>
+
+@code {
+    private MudForm? form;
+    private List<AppointmentDto> appointments = new();
+    
+    // Initialize Start/End time to prevent MudDatePicker errors
+    private AppointmentDto newAppointment = new AppointmentDto
+    {
+        StartTime = DateTime.Now,
+        EndTime = DateTime.Now.AddHours(1)
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        appointments = await AppointmentService.GetAppointmentsAsync();
+    }
+
+    private async Task AddAppointment()
+    {
+        var added = await AppointmentService.AddAppointmentAsync(newAppointment);
+        if (added != null)
+        {
+            appointments.Add(added);
+            newAppointment = new AppointmentDto
+            {
+                StartTime = DateTime.Now,
+                EndTime = DateTime.Now.AddHours(1)
+            };
+            if (form != null) await form.Reset();
+        }
+    }
+
+    private async Task DeleteAppointment(int customerId, DateTime startTime)
+    {
+        await AppointmentService.DeleteAppointmentAsync(customerId, startTime);
+        appointments.RemoveAll(a => a.CustomerId == customerId && a.StartTime == startTime);
+    }
+}

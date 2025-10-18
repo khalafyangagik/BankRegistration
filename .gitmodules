@@ -1,0 +1,3 @@
+[submodule "BankRegistrationService"]
+	path = BankRegistrationService
+	url = https://github.com/khalafyangagik/MyBankRegistrationService.git

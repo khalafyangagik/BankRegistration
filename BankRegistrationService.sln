@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankRegistrationService", "BankRegistrationService\BankRegistrationService.csproj", "{A3C6608F-27E7-4F17-9951-A37074D167A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{3BB40D70-7EA3-42E6-81BA-6476D07DC3DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{4115B13F-981D-4875-86A6-810A70EFB7BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{58E3C42D-B4F1-41B5-9A09-9B3B4B61F107}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{7DABB5FC-E899-48F3-98F5-50484748D296}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		branches.js = branches.js
+		load_appointment.js = load_appointment.js
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3C6608F-27E7-4F17-9951-A37074D167A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3C6608F-27E7-4F17-9951-A37074D167A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3C6608F-27E7-4F17-9951-A37074D167A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3C6608F-27E7-4F17-9951-A37074D167A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BB40D70-7EA3-42E6-81BA-6476D07DC3DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BB40D70-7EA3-42E6-81BA-6476D07DC3DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BB40D70-7EA3-42E6-81BA-6476D07DC3DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BB40D70-7EA3-42E6-81BA-6476D07DC3DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4115B13F-981D-4875-86A6-810A70EFB7BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4115B13F-981D-4875-86A6-810A70EFB7BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4115B13F-981D-4875-86A6-810A70EFB7BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4115B13F-981D-4875-86A6-810A70EFB7BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58E3C42D-B4F1-41B5-9A09-9B3B4B61F107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58E3C42D-B4F1-41B5-9A09-9B3B4B61F107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58E3C42D-B4F1-41B5-9A09-9B3B4B61F107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58E3C42D-B4F1-41B5-9A09-9B3B4B61F107}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DABB5FC-E899-48F3-98F5-50484748D296}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DABB5FC-E899-48F3-98F5-50484748D296}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DABB5FC-E899-48F3-98F5-50484748D296}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DABB5FC-E899-48F3-98F5-50484748D296}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6AAEE269-BF35-409F-A9B9-2E71410D8B0A}
+	EndGlobalSection
+EndGlobal
